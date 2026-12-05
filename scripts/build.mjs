@@ -65,7 +65,7 @@ ${preview ? `<div class="preview-note">Preview${[...writings,...videos].some(ite
 <header class="site-header wrap"><div><${isHome ? 'h1' : 'div'} class="site-title"><a href="${relative(route,'/')}" aria-label="Insight home">Insight</a></${isHome ? 'h1' : 'div'}><p class="site-description">${e(site.tagline)}</p></div><img class="prajna-emblem" src="${relative(route,'/assets/blue-lotus.svg')}" width="104" height="104" alt="Prajna blue lotus emblem"></header>
 <nav class="site-nav wrap" aria-label="Main navigation">${nav}</nav>
 <main id="main">${body}</main>
-<footer class="site-footer wrap"><p class="site-note">Independent of any religion or tradition.<br>Open to every background.</p><div class="footer-contact"><p>&copy; ${new Date().getFullYear()} ${e(site.author)}</p><a href="${e(emailLink)}">${e(site.email)}</a></div></footer>
+<footer class="site-footer wrap"><p class="site-note">Independent of any religion or tradition.<br>Open to every background.</p><div class="footer-contact"><p>&copy; ${new Date().getFullYear()} ${e(site.author)}</p><a href="${e(emailLink)}">${e(site.email)}</a><a href="${e(site.youtube)}">YouTube</a></div></footer>
 <script src="${relative(route,'/assets/video.js')}" defer></script>
 ${active === 'discussion' ? `<script src="${relative(route,'/assets/discussion.js')}" defer></script>` : ''}
 </body></html>`;
@@ -93,7 +93,7 @@ await writePage('/', site.title, site.description, `
 
 for (const [kind, title, intro, items] of [['writings','Writings','Reflections on attention, thought, and the experience of everyday life.',writings],['videos','Videos','Talks, meditations, and conversations. Watch here, or continue on YouTube.',videos]]) {
   const route=`/${kind}/`;
-  await writePage(route,title,intro,`<header class="page-heading wrap"><h1>${title}</h1><p>${intro}</p></header><section class="reading-list wrap" aria-label="${title}">${list(items,route,kind)}</section>`,kind);
+  await writePage(route,title,intro,`<header class="page-heading wrap"><h1>${title}</h1><p>${intro}${kind === 'videos' ? ` <a href="${e(site.youtube)}">Visit the channel</a>.` : ''}</p></header><section class="reading-list wrap" aria-label="${title}">${list(items,route,kind)}</section>`,kind);
   for (const item of items) {
     const id = item.videoId;
     const player = kind === 'videos' ? `<div class="video-player" data-youtube-id="${id}" data-video-title="${e(item.title)}"><button class="video-load" type="button"><span class="play-symbol" aria-hidden="true">▶</span><span>Play video</span><span class="video-consent">Loads the YouTube player</span></button></div><p class="video-external"><a href="https://www.youtube.com/watch?v=${id}">Watch on YouTube</a></p><noscript><p>Use the YouTube link above to watch this video.</p></noscript>` : '';
