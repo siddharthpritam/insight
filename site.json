@@ -5,6 +5,7 @@
   "description": "A space to inquire together, as friends, into the nature of our psychological structure and the possibility of insight.",
   "url": "https://insight.siddharthpritam.com",
   "email": "pritam.siddharth@gmail.com",
+  "youtube": "https://www.youtube.com/@sidpritam",
   "discussion": {
     "enabled": true,
     "provider": "owner-qa",
